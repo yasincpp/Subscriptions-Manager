@@ -237,14 +237,23 @@ public class SubscriptionMenu {
 
             int choice;
 
-            try {
-                choice = scanner.nextInt();
-                scanner.nextLine();
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                scanner.nextLine();
-                continue;
-            }
+            do {
+                try {
+                    System.out.print("Enter your choice: ");
+                    choice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (choice < 0 || choice > 5) {
+                        System.out.println("Please enter a valid option.");
+                    }
+
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid input. Please enter a number.");
+                    scanner.nextLine();
+                    choice = -1;
+                }
+
+            } while (choice < 0 || choice > 7);
 
             switch (choice) {
                 case 1:

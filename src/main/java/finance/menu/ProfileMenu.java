@@ -37,6 +37,7 @@ public class ProfileMenu {
     public void showProfileMenu() {
 
         while (true) {
+            TerminalUtils.clearScreen();
             System.out.println("========== PROFILE: " + selectedProfile.getName() + " ==========");
             System.out.println("1. View profile details");
             System.out.println("2. Manage subscriptions");
@@ -47,16 +48,26 @@ public class ProfileMenu {
             System.out.println("\n");
 
             System.out.print("Enter your choice: ");
+
             int choice;
 
-            try {
-                choice = scanner.nextInt();
-                scanner.nextLine();
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                scanner.nextLine();
-                continue;
-            }
+            do {
+                try {
+                    System.out.print("Enter your choice: ");
+                    choice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (choice < 0 || choice > 5) {
+                        System.out.println("Please enter a valid option.");
+                    }
+
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid input. Please enter a number.");
+                    scanner.nextLine();
+                    choice = -1;
+                }
+
+            } while (choice < 1 || choice > 5);
             
             switch (choice) {
                 case 1:
@@ -80,6 +91,8 @@ public class ProfileMenu {
                     return; 
                 default:
                     System.out.println("Invalid choice. Please try again.");
+                    TerminalUtils.pause(scanner);
+                    TerminalUtils.clearScreen();
             }
         }
     }

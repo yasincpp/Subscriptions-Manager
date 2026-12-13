@@ -63,14 +63,23 @@ public class Main {
 
             int choice;
 
-            try {
-                choice = scanner.nextInt();
-                scanner.nextLine();
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                scanner.nextLine();
-                continue;
-            }
+            do {
+                try {
+                    System.out.print("Enter your choice: ");
+                    choice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (choice < 0 || choice > 5) {
+                        System.out.println("Please enter a valid option.");
+                    }
+
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid input. Please enter a number.");
+                    scanner.nextLine();
+                    choice = -1;
+                }
+
+            } while (choice < 0 || choice > 5);
 
             switch (choice) {
                 case 1:
@@ -79,8 +88,11 @@ public class Main {
                         String name = scanner.nextLine();
                         profileDAO.createProfile(name);
                         System.out.println("Profile created successfully.");
+                        TerminalUtils.pause(scanner);
+                        
                     } catch (SQLException e) {
                         System.out.println("Error creating profile: " + e.getMessage());
+                        TerminalUtils.pause(scanner);
                     }
                     break;
                 case 2:
@@ -93,10 +105,13 @@ public class Main {
                             profileMenu = new ProfileMenu(selectedProfile, subscriptionDAO, paymentDAO, scanner);
                             profileMenu.showProfileMenu();
                         } else {
+                            System.out.println("Please enter a valid profile from the list");
+                            TerminalUtils.pause(scanner);
                             continue;
                         }
                     } catch (SQLException e) {
                         System.out.println("Error selecting profile: " + e.getMessage());
+                        TerminalUtils.pause(scanner);
                     }
                     break;
                 case 3:
@@ -106,6 +121,7 @@ public class Main {
                         for (Profile p : profiles) {
                             System.out.println("ID: " + p.getId() + ", Name: " + p.getName() + ", Created At: " + p.getCreatedAt());
                         }
+                        TerminalUtils.pause(scanner);
                     } catch (SQLException e) {
                         System.out.println("Error retrieving profiles: " + e.getMessage());
                     }
@@ -118,9 +134,11 @@ public class Main {
                         if (selectedProfile != null) {
                             profileDAO.deleteProfile(selectedProfile.getId());
                             System.out.println("Profile deleted successfully.");
+                            TerminalUtils.pause(scanner);
                         }
                     } catch (SQLException e) {
                         System.out.println("Error deleting profile: " + e.getMessage());
+                        TerminalUtils.pause(scanner);
                     }
                     break;
                 case 0:
@@ -128,6 +146,7 @@ public class Main {
                     return;
                 default:
                     System.out.println("Invalid option");
+                    TerminalUtils.pause(scanner);
             }
         }
     }
