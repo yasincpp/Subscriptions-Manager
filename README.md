@@ -1,8 +1,6 @@
 # Subscriptions Manager
 
-A Java-based terminal application for managing user profiles, subscriptions, and recurring payments. The application allows users to track their subscriptions, record payments, monitor renewal dates, and manage subscription lifecycles.
-
-The project uses the DAO design pattern.
+A Java terminal application for managing profiles, subscriptions and recurring payments.
 
 ## How to compile & run
 - Have Maven installed
@@ -64,11 +62,11 @@ Payments are linked to subscriptions.
 
 ## 4. Data Integrity
 
-- Subscription operations verify that the subscription belongs to the selected profile.
-- Payments reference their associated subscriptions through foreign keys.
-- Deleting a profile cascades to its subscriptions.
-- Deleting a subscription cascades to its associated payments.
-- Subscription renewal dates are nullable because newly created subscriptions are not active by default.
+- Subscription operations check that the subscription belongs to the selected profile.
+- Foreign keys link payments to subscriptions.
+- Deleting a profile also deletes its subscriptions.
+- Deleting a subscription also deletes its payments.
+- Renewal dates can be NULL because subscriptions have no renewal date before their first successful payment.
 
 
 ## 5. Technologies used
